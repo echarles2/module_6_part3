@@ -133,6 +133,7 @@ jobs:
             fi
           fi
           
+          
                     # Normalize any placeholders to the real owner/repo once
           find k8s -type f -name "*deployment*.yaml" -print0 | xargs -0 sed -i -E \
             "s|image:\s*ghcr\.io/OWNER/REPO-([a-z0-9._-]+):[^[:space:]]+|image: ${REGISTRY}/${OWNER}/${APP_REPO}-\1:latest|g"
